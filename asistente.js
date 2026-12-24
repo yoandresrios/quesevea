@@ -46,6 +46,8 @@
   };
   abre.addEventListener("click", () => abrir(charla.hidden));
   caja.addEventListener("keydown", (e) => e.key === "Escape" && !charla.hidden && abrir(false));
+  // pasada la portada se queda en un círculo, para no tapar títulos ni botones
+  new IntersectionObserver(([e]) => caja.classList.toggle("corto", !e.isIntersecting), { rootMargin: "-45% 0px 0px 0px" }).observe($("#inicio"));
   // junto al formulario de contacto estorba: ahí ya está lo mismo
   new IntersectionObserver(([e]) => caja.classList.toggle("fuera", e.isIntersecting && charla.hidden), { rootMargin: "0px 0px -15% 0px" }).observe($("#forma"));
 })();

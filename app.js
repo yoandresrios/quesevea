@@ -1,5 +1,5 @@
 /* Lo único que hay que tocar cuando cambien los datos. Lo que esté vacío no se enseña. */
-const CONTACTO = { correo: "andresriosch06@gmail.com", whatsapp: "525515043526", telefono: "+52 55 1504 3526", instagram: "https://www.instagram.com/queseveaestudio/", youtube: "https://www.youtube.com/@queseveaestudio" };
+const CONTACTO = { correo: "andresriosch06@gmail.com", whatsapp: "525515043526", telefono: "+52 55 1504 3526", instagram: "https://www.instagram.com/queseveaestudio/", facebook: "https://www.facebook.com/profile.php?id=61597845278051", youtube: "https://www.youtube.com/@queseveaestudio" };
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -216,4 +216,4 @@ forma.addEventListener("submit", (e) => {
   Object.assign(document.createElement("a"), { href: destino, target: CONTACTO.whatsapp ? "_blank" : "", rel: "noopener" }).click();
   aviso.textContent = CONTACTO.whatsapp ? `${di("Si no se abrió WhatsApp, escríbenos al", "If WhatsApp didn’t open, message us at")} ${CONTACTO.telefono}.` : `${di("Si no se abrió tu correo, escríbenos a", "If your email didn’t open, write to")} ${CONTACTO.correo}.`;
 });
-$("#redes").innerHTML = [[CONTACTO.correo, CONTACTO.correo && `mailto:${CONTACTO.correo}`], [`WhatsApp ${CONTACTO.telefono}`, CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}`], ["Instagram", CONTACTO.instagram], ["YouTube", CONTACTO.youtube]].filter(([, h]) => h).map(([n, h]) => `<a href="${h}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${n}</a>`).join("");
+$("#redes").innerHTML = [[CONTACTO.correo, CONTACTO.correo && `mailto:${CONTACTO.correo}`], [`WhatsApp ${CONTACTO.telefono}`, CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}`], ["Instagram", CONTACTO.instagram], ["Facebook", CONTACTO.facebook], ["YouTube", CONTACTO.youtube]].filter(([, h]) => h).map(([n, h]) => `<a href="${h}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${n}</a>`).join("");

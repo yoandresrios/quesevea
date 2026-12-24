@@ -1,5 +1,5 @@
 /* Lo único que hay que tocar cuando cambien los datos. Lo que esté vacío no se enseña. */
-const CONTACTO = { correo: "andresriosch06@gmail.com", whatsapp: "", instagram: "", youtube: "https://www.youtube.com/@queseveaestudio" };
+const CONTACTO = { correo: "andresriosch06@gmail.com", whatsapp: "525515043526", telefono: "+52 55 1504 3526", instagram: "", youtube: "https://www.youtube.com/@queseveaestudio" };
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -153,7 +153,8 @@ forma.addEventListener("submit", (e) => {
   aviso.classList.toggle("mal", faltan.length > 0);
   if (faltan.length) { aviso.textContent = faltan.length > 1 ? "Escribe tu nombre y el de tu negocio." : faltan[0].name === "nombre" ? "Escribe tu nombre." : "Escribe el nombre de tu negocio."; return faltan[0].focus(); }
   const txt = `Hola, soy ${forma.nombre.value.trim()}, de ${forma.negocio.value.trim()}.\n\nMe interesa: ${forma.que.value}.\n\n${forma.texto.value.trim()}`.trim();
-  location.href = CONTACTO.whatsapp ? `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(txt)}` : `mailto:${CONTACTO.correo}?subject=${encodeURIComponent(`${forma.que.value} para ${forma.negocio.value.trim()}`)}&body=${encodeURIComponent(txt)}`;
-  aviso.textContent = CONTACTO.whatsapp ? "Listo: envía el mensaje en WhatsApp." : `Si no se abrió tu correo, escríbenos a ${CONTACTO.correo}.`;
+  const destino = CONTACTO.whatsapp ? `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(txt)}` : `mailto:${CONTACTO.correo}?subject=${encodeURIComponent(`${forma.que.value} para ${forma.negocio.value.trim()}`)}&body=${encodeURIComponent(txt)}`;
+  Object.assign(document.createElement("a"), { href: destino, target: CONTACTO.whatsapp ? "_blank" : "", rel: "noopener" }).click();
+  aviso.textContent = CONTACTO.whatsapp ? `Si no se abrió WhatsApp, escríbenos al ${CONTACTO.telefono}.` : `Si no se abrió tu correo, escríbenos a ${CONTACTO.correo}.`;
 });
-$("#redes").innerHTML = [[CONTACTO.correo, CONTACTO.correo && `mailto:${CONTACTO.correo}`], ["WhatsApp", CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}`], ["Instagram", CONTACTO.instagram], ["YouTube", CONTACTO.youtube]].filter(([, h]) => h).map(([n, h]) => `<a href="${h}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${n}</a>`).join("");
+$("#redes").innerHTML = [[CONTACTO.correo, CONTACTO.correo && `mailto:${CONTACTO.correo}`], [`WhatsApp ${CONTACTO.telefono}`, CONTACTO.whatsapp && `https://wa.me/${CONTACTO.whatsapp}`], ["Instagram", CONTACTO.instagram], ["YouTube", CONTACTO.youtube]].filter(([, h]) => h).map(([n, h]) => `<a href="${h}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${n}</a>`).join("");

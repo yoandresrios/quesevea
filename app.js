@@ -6,6 +6,10 @@ const raiz = document.documentElement, quieto = matchMedia("(prefers-reduced-mot
 const EN = raiz.lang === "en", di = (es, en) => (EN ? en : es);      // en/index.html la hace idioma.py; aquí van los textos que escribe el programa
 const guarda = { lee: (k) => { try { return sessionStorage[k]; } catch { } }, pon: (k, v) => { try { sessionStorage[k] = v; } catch { } }, quita: (k) => { try { delete sessionStorage[k]; } catch { } } };
 
+/* de dónde llegó: los enlaces de cada red llevan ?de=ig, ?de=yt…  y se dice en el mensaje, para saber qué red trae clientes */
+const REDES = { ig: "Instagram", yt: "YouTube", fb: "Facebook", tt: "TikTok", li: "LinkedIn", g: "Google", tarjeta: di("su tarjeta", "your card") }, deRed = new URLSearchParams(location.search).get("de"); if (Object.hasOwn(REDES, deRed ?? "")) guarda.pon("de", deRed);
+const desde = () => { const r = REDES[guarda.lee("de")]; return r ? `\n\n${di("Los encontré en", "I found you on")} ${r}.` : ""; };
+
 /* ---------- el color: una sola forma que se transforma al bajar ---------- */
 const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 const FS = `precision highp float;
@@ -207,7 +211,7 @@ forma.addEventListener("submit", (e) => {
   const faltan = [forma.nombre, forma.negocio].filter((c) => { const mal = !c.value.trim(); c.setAttribute("aria-invalid", mal); return mal; });
   aviso.classList.toggle("mal", faltan.length > 0);
   if (faltan.length) { aviso.textContent = faltan.length > 1 ? di("Escribe tu nombre y el de tu negocio.", "Enter your name and your business name.") : faltan[0].name === "nombre" ? di("Escribe tu nombre.", "Enter your name.") : di("Escribe el nombre de tu negocio.", "Enter your business name."); return faltan[0].focus(); }
-  const txt = `${di("Hola, soy", "Hi, I’m")} ${forma.nombre.value.trim()}${di(", de", " from")} ${forma.negocio.value.trim()}.\n\n${di("Me interesa", "I’m interested in")}: ${forma.que.value}.\n\n${forma.texto.value.trim()}`.trim();
+  const txt = `${di("Hola, soy", "Hi, I’m")} ${forma.nombre.value.trim()}${di(", de", " from")} ${forma.negocio.value.trim()}.\n\n${di("Me interesa", "I’m interested in")}: ${forma.que.value}.\n\n${forma.texto.value.trim()}`.trim() + desde();
   const destino = CONTACTO.whatsapp ? `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(txt)}` : `mailto:${CONTACTO.correo}?subject=${encodeURIComponent(`${forma.que.value} ${di("para", "for")} ${forma.negocio.value.trim()}`)}&body=${encodeURIComponent(txt)}`;
   Object.assign(document.createElement("a"), { href: destino, target: CONTACTO.whatsapp ? "_blank" : "", rel: "noopener" }).click();
   aviso.textContent = CONTACTO.whatsapp ? `${di("Si no se abrió WhatsApp, escríbenos al", "If WhatsApp didn’t open, message us at")} ${CONTACTO.telefono}.` : `${di("Si no se abrió tu correo, escríbenos a", "If your email didn’t open, write to")} ${CONTACTO.correo}.`;

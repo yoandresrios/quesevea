@@ -11,13 +11,17 @@
 <meta property="og:description" content="Videos de lanzamiento y páginas web para negocios de México y Nicaragua.">
 <meta property="og:image" content="https://yoandresrios.github.io/quesevea/medios/portada.jpg">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://yoandresrios.github.io/quesevea/">
+<link rel="alternate" hreflang="es" href="https://yoandresrios.github.io/quesevea/">
+<link rel="alternate" hreflang="en" href="https://yoandresrios.github.io/quesevea/en/">
 <link rel="icon" href="medios/icono.png">
 <link rel="preload" href="fuentes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script>try{sessionStorage.noche==="1"&&document.documentElement.setAttribute("data-noche","")}catch(e){}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<canvas id="color" aria-hidden="true"></canvas>
+<div class="fondo" aria-hidden="true"><canvas id="color"></canvas></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -30,7 +34,8 @@
 <header class="barra">
   <a class="logo" href="#inicio" aria-label="Que Se Vea, inicio"><svg width="34" height="34" aria-hidden="true"><use href="#q"/></svg><span>que se vea</span></a>
   <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#paginas">Páginas web</a><a href="#precios">Precios</a><a href="#nosotros">Nosotros</a></nav>
-  <a class="boton chico" href="#contacto">Cuéntanos tu idea</a>
+  <a class="idioma" href="en/" hreflang="en" lang="en"><span>English</span><span>EN</span></a>
+  <a class="boton chico" href="#contacto">Cuéntanos<span>&nbsp;tu idea</span></a>
 </header>
 
 <main id="contenido">
@@ -50,14 +55,14 @@
     <div class="lista">
       <h2>Un video para cada cosa que quieras anunciar</h2>
       <div class="opciones" role="tablist" aria-label="Tipos de video">
-        <button role="tab" id="t0" aria-controls="pieza" aria-selected="true" data-pieza="anuncios" data-texto="Una oferta, un botón y un motivo para tocarlo.">Anuncios</button>
-        <button role="tab" id="t1" aria-controls="pieza" aria-selected="false" tabindex="-1" data-pieza="historias" data-texto="Verticales y cortas, con preguntas que la gente contesta.">Historias</button>
-        <button role="tab" id="t2" aria-controls="pieza" aria-selected="false" tabindex="-1" data-pieza="lanzamientos" data-texto="Una apertura, un producto nuevo o una preventa, con su cuenta regresiva.">Lanzamientos</button>
-        <button role="tab" id="t3" aria-controls="pieza" aria-selected="false" tabindex="-1" data-pieza="promociones" data-texto="El 2x1 del martes, con sus condiciones claras.">Promociones</button>
+        <button role="tab" id="t0" aria-controls="pieza" aria-selected="true" data-texto="Una oferta, un botón y un motivo para tocarlo.">Anuncios</button>
+        <button role="tab" id="t1" aria-controls="pieza" aria-selected="false" tabindex="-1" data-texto="Verticales y cortas, con preguntas que la gente contesta.">Historias</button>
+        <button role="tab" id="t2" aria-controls="pieza" aria-selected="false" tabindex="-1" data-texto="Una apertura, un producto nuevo o una preventa, con su cuenta regresiva.">Lanzamientos</button>
+        <button role="tab" id="t3" aria-controls="pieza" aria-selected="false" tabindex="-1" data-texto="El 2x1 del martes, con sus condiciones claras.">Promociones</button>
       </div>
       <p class="detalle" id="detalle" aria-live="polite">Una oferta, un botón y un motivo para tocarlo.</p>
     </div>
-    <div class="pieza" id="pieza" role="tabpanel" aria-labelledby="t0"><video src="medios/anuncios.mp4" width="704" height="800" muted playsinline preload="auto"></video><video width="704" height="800" muted playsinline preload="none"></video></div>
+    <div class="pieza" id="pieza" role="tabpanel" aria-labelledby="t0"><video class="va" src="medios/anuncios.mp4" width="704" height="800" muted playsinline preload="none"></video><video src="medios/historias.mp4" width="704" height="800" muted playsinline preload="none"></video><video src="medios/lanzamientos.mp4" width="704" height="800" muted playsinline preload="none"></video><video src="medios/promociones.mp4" width="704" height="800" muted playsinline preload="none"></video></div>
     <div class="incluye">
       <p><strong>Va incluido:</strong> guion, voz, música propia, efectos, versión vertical y una ronda de cambios.</p>
       <p><strong>No hace falta grabar.</strong> Con tu logo, de 6 a 10 fotos y lo que quieres anunciar es suficiente.</p>
@@ -69,7 +74,7 @@
     <div class="cabeza"><h2>Y una página a la altura del video</h2>
     <p class="entrada">Quien te descubre en un video te busca después. Hacemos el lugar donde te encuentra: rápido, claro y pensado para el celular. Esta página, por ejemplo, la hicimos nosotros.</p></div>
     <figure class="ventana" data-forma="marco">
-      <div class="pantallas"><img src="medios/panel.jpg" width="960" height="512" alt="Panel de un negocio de renta de autos con flotilla, clientes, reservas e ingresos" loading="lazy"><img src="medios/liga.jpg" width="900" height="480" alt="Tabla de posiciones de una liga de fútbol" loading="lazy" hidden></div>
+      <div class="pantallas"><img src="medios/panel.jpg" width="960" height="512" alt="Panel de un negocio de renta de autos con flotilla, clientes, reservas e ingresos" loading="lazy" class="va"><img src="medios/liga.jpg" width="900" height="480" alt="Tabla de posiciones de una liga de fútbol" loading="lazy" aria-hidden="true"></div>
       <figcaption><span id="pie">Panel para un negocio de renta de autos.</span><button type="button" class="enlace" id="otra">Ver el otro proyecto</button></figcaption>
     </figure>
     <p class="nota centro">Son proyectos universitarios con datos de ejemplo. Podemos enseñártelos funcionando.</p>

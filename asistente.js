@@ -40,14 +40,15 @@
     b.type = "button"; b.textContent = di("Otra pregunta", "Another question"); b.addEventListener("click", () => { opciones(["precios", "tiempo", "material", "video", "pagina"]); primero(); }); elige.replaceChildren(a, b);
   };
   const abrir = (si) => {
-    charla.hidden = !si; caja.classList.toggle("abierto", si); abre.setAttribute("aria-expanded", si);
+    charla.hidden = !si; caja.classList.toggle("abierto", si); abre.setAttribute("aria-expanded", si); $("#dudas").setAttribute("aria-expanded", si);
     if (si && !hilo.children.length) dice(di("Hola. Soy el asistente automático de Que Se Vea. ¿En qué te ayudo?", "Hi. I’m Que Se Vea’s automatic assistant. How can I help?"), ["precios", "video", "pagina", "tiempo", "material", "persona"]);
-    si ? primero() : abre.focus({ preventScroll: true });
+    si ? primero() : (abre.offsetWidth ? abre : $("#dudas")).focus({ preventScroll: true });
   };
   abre.addEventListener("click", () => abrir(charla.hidden));
+  const movil = $("#dudas"), barra = $(".abajo"); movil.addEventListener("click", () => abrir(charla.hidden));   // en el celular se abre desde la barra de abajo
   caja.addEventListener("keydown", (e) => e.key === "Escape" && !charla.hidden && abrir(false));
   // pasada la portada se queda en un círculo, para no tapar títulos ni botones
   new IntersectionObserver(([e]) => caja.classList.toggle("corto", !e.isIntersecting), { rootMargin: "-45% 0px 0px 0px" }).observe($("#inicio"));
   // junto al formulario de contacto estorba: ahí ya está lo mismo
-  new IntersectionObserver(([e]) => caja.classList.toggle("fuera", e.isIntersecting && charla.hidden), { rootMargin: "0px 0px -15% 0px" }).observe($("#forma"));
+  new IntersectionObserver(([e]) => { const f = e.isIntersecting && charla.hidden; caja.classList.toggle("fuera", f); barra.classList.toggle("fuera", f); }, { rootMargin: "0px 0px -15% 0px" }).observe($("#forma"));
 })();

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Que Se Vea: launch videos and websites for your business</title>
-<meta name="claude:search" content="Website of Que Se Vea, a studio making animated launch videos and websites for businesses. Shows the demo video, video types, web services, prices in US dollars and Mexican pesos, questions and a contact form. Living gradient background and a day and night switch.">
+<meta name="claude:search" content="Website of Que Se Vea, a studio making animated launch videos and websites for businesses around the world. Shows sample videos, web services, prices in US dollars and Mexican pesos, questions and a contact form. Dark red and green design with glass panels, original characters and projects coded by its author.">
 <meta name="description" content="We make animated launch videos and websites for businesses around the world. You send your logo and photos; we do the rest.">
-<meta name="theme-color" content="#FDFDFE">
+<meta name="theme-color" content="#060807">
 <meta property="og:title" content="Que Se Vea">
 <meta property="og:description" content="Launch videos and websites for businesses around the world.">
 <meta property="og:image" content="https://yoandresrios.github.io/quesevea/medios/portada.jpg">
@@ -18,23 +18,14 @@
 <link rel="preload" href="../fuentes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Que Se Vea","url":"https://yoandresrios.github.io/quesevea/","logo":"https://yoandresrios.github.io/quesevea/medios/icono.png","image":"https://yoandresrios.github.io/quesevea/medios/portada.jpg","telephone":"+525515043526","areaServed":["MX","NI"],"availableLanguage":["es","en"],"priceRange":"$900 - $2,900 MXN","address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"},"sameAs":["https://www.youtube.com/@queseveaestudio","https://www.instagram.com/queseveaestudio/","https://www.facebook.com/profile.php?id=61597845278051","https://www.tiktok.com/@quesevea7"]}</script>
-<script>try{sessionStorage.noche==="1"&&document.documentElement.setAttribute("data-noche","")}catch(e){}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
 <div class="fondo" aria-hidden="true"><canvas id="color"></canvas></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gq" gradientUnits="userSpaceOnUse" x1="6" y1="38" x2="38" y2="6"><stop offset="0" stop-color="#4C7DFF"/><stop offset=".45" stop-color="#FF2E63"/><stop offset=".8" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFC23D"/></lineargradient>
-    <mask id="mq" maskUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="70"><path fill="#fff" d="M-10-10h70v70h-70z"/><path d="M39.5 39.5L31 31" stroke="#000" stroke-width="14.5" stroke-linecap="round"/></mask>
-    <symbol id="q" viewBox="0 0 48 48"><circle cx="22.5" cy="22.5" r="16.5" fill="none" stroke="url(#gq)" stroke-width="8.5" mask="url(#mq)"/><path d="M39.5 39.5L31 31" stroke="#FFC23D" stroke-width="8.5" stroke-linecap="round"/></symbol>
-  </defs>
-</svg>
-
-<header class="barra">
-  <a class="logo" href="#inicio" aria-label="Que Se Vea, home"><svg width="34" height="34" aria-hidden="true"><use href="#q"/></svg><span>que se vea</span></a>
-  <nav aria-label="Sections"><a href="#videos">Videos</a><a href="#paginas">Websites</a><a href="#precios">Pricing</a><a href="#nosotros">About</a></nav>
+<header class="barra vidrio">
+  <a class="logo" href="#inicio" aria-label="Que Se Vea, home"><img src="../medios/marca.webp" width="42" height="42" alt=""><span>que se vea</span></a>
+  <nav aria-label="Sections"><a href="#videos">Videos</a><a href="#paginas">Websites</a><a href="#proyectos">Projects</a><a href="#precios">Pricing</a></nav>
   <a class="idioma" href="../" hreflang="es" lang="es"><span>Español</span><span>ES</span></a>
   <a class="boton chico" href="#contacto">Tell us<span>&nbsp;your idea</span></a>
 </header>
@@ -44,12 +35,30 @@
     <div class="titular">
       <h1>Your business.<br>Get it seen.</h1>
       <p class="entrada">We make launch videos and websites for businesses around the world. You send your logo and photos; we do the rest. We’re based in Mexico and work online.</p>
-      <div class="acciones"><button class="boton" type="button" data-ver>Watch with sound</button><a class="boton claro" href="#contacto">Tell us your idea</a></div>
+      <div class="acciones"><a class="boton" href="#contacto">Tell us your idea</a><a class="boton claro" href="#precios">See pricing</a></div>
+    </div>
+    <div class="preguntas" role="group" aria-label="Questions we answer on video">
+      <button type="button" class="vidrio" aria-pressed="true">Why does my business look closed?</button>
+      <button type="button" class="vidrio" aria-pressed="false">How is a website built?</button>
+      <button type="button" class="vidrio" aria-pressed="false">What can you do?</button>
+      <button type="button" class="vidrio" aria-pressed="false">What’s a launch video like?</button>
     </div>
     <div class="muestra" data-forma="nube">
-      <video id="demo" src="../medios/demo.mp4" poster="../medios/demo.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="Our 33-second video, in Spanish"></video>
-      <button class="sonido" type="button" data-ver aria-label="Watch with sound"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="mudo" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <div class="telefono vidrio">
+        <video class="va" src="../medios/gato-corto.mp4" data-largo="../medios/gato.mp4" poster="../medios/gato.jpg" width="432" height="768" muted loop playsinline preload="metadata" aria-label="A cat explains why a business can look closed online, in Spanish"></video>
+        <video src="../medios/pieza-corto.mp4" data-largo="../medios/pieza.mp4" poster="../medios/pieza.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="A website comes together piece by piece"></video>
+        <video src="../medios/presenta-corto.mp4" data-largo="../medios/presenta.mp4" poster="../medios/presenta.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Our introduction, in Spanish"></video>
+        <video src="../medios/demo-corto.mp4" data-largo="../medios/demo.mp4" poster="../medios/demo.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Sample launch video, in Spanish"></video>
+        <button class="sonido vidrio" type="button" data-ver><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>Watch with sound</button>
+      </div>
+      <div class="asoma" aria-hidden="true"><i></i></div>
     </div>
+  </section>
+
+  <section class="boceto" id="boceto">
+    <div><h2>How it starts. How it ends.</h2>
+    <p class="entrada">First you see a sketch and tell us what to change. Color, light and movement come next. Drag to compare.</p></div>
+    <div class="compara vidrio"><img src="../medios/final.webp" width="1280" height="800" alt="The finished shop, with color and light" loading="lazy"><img class="encima" src="../medios/gris.webp" width="1280" height="800" alt="Grey sketch of the same shop" loading="lazy"><i class="raya" aria-hidden="true"></i><input type="range" min="0" max="100" value="42" step="1" aria-label="Compare the sketch with the result"><span class="vidrio" aria-hidden="true">Sketch</span><span class="vidrio" aria-hidden="true">Final</span></div>
   </section>
 
   <section class="videos" id="videos">
@@ -74,11 +83,6 @@
   <section class="paginas" id="paginas">
     <div class="cabeza"><h2>And a website as good as the video</h2>
     <p class="entrada">People who discover you in a video look you up afterwards. We build the place where they find you: fast, clear and designed for phones. We made this website too.</p></div>
-    <figure class="ventana" data-forma="marco">
-      <div class="pantallas"><img src="../medios/panel.jpg" width="960" height="512" alt="Car rental dashboard showing the fleet, customers, bookings and revenue" loading="lazy" class="va"><img src="../medios/liga.jpg" width="900" height="480" alt="Soccer league standings" loading="lazy" aria-hidden="true"></div>
-      <figcaption><span id="pie">Dashboard for a car rental business.</span><button type="button" class="enlace" id="otra">See the other project</button></figcaption>
-    </figure>
-    <p class="nota centro">These are university projects with sample data. We can show you both of them running.</p>
     <dl class="servicios">
       <div><dt>Websites</dt><dd>What you offer, prices, photos, location, hours and a button to message you.</dd></div>
       <div><dt>Menus and catalogs</dt><dd>With a QR code, and you can update them yourself.</dd></div>
@@ -90,15 +94,51 @@
   </section>
 
   <section class="turno" id="turno">
-    <h2><span class="dia">They work all day</span><span class="noche">and all night too</span></h2>
-    <button class="interruptor" id="interruptor" type="button" role="switch" aria-checked="false" aria-label="Night mode" data-forma="pildora"><span class="perilla"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="sol" stroke="#FF7A1A" stroke-width="3.6" stroke-linecap="round"><circle cx="24" cy="24" r="8" fill="#FF7A1A"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4M12 12l2.800 2.800M33.200 33.200L36 36M12 36l2.800-2.800M33.200 14.800L36 12"/></g><path class="luna" d="M31.500 28.500A12.500 12.500 0 0 1 19.500 12a12.500 12.500 0 1 0 12 16.500z" fill="#1A0F2E"/></svg></span></button>
-    <p>Your website and videos keep working after you close. <span class="pista">Flip the switch.</span></p>
+    <h2><span class="antes">Your shop closes.</span><span class="luego">Your website doesn’t.</span></h2>
+    <div class="escena" data-forma="marco">
+      <img src="../medios/cerrado.webp" width="1280" height="800" alt="A neighborhood shop, closed at night" loading="lazy"><img class="abierta" src="../medios/abierto.webp" width="1280" height="800" alt="The same shop open and lit up, with a cat at the door" loading="lazy" aria-hidden="true">
+      <button class="interruptor vidrio" id="interruptor" type="button" role="switch" aria-checked="false"><span class="pista"><span class="perilla"></span></span><span class="cierra">Closed</span><span class="abre-ya">Open</span></button>
+    </div>
+    <p class="entrada centro">People looking for you at eleven at night want to see your photos, prices and hours too.</p>
+  </section>
+
+  <section class="elenco" id="elenco">
+    <div class="cabeza"><h2>Meet the neighbors</h2>
+    <p class="entrada">They star in our videos, and the same things happen to them as to your customers. Tap anyone.</p></div>
+    <ul>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="You bring the business. I’ll handle the rest."><i></i><b>Vito</b><span>Makes the videos. Brags about it.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="A website? What for? I have a golden sign."><i></i><b>Don Pico</b><span>The fanciest shop on the street. Online, nothing.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="I looked you up, couldn’t find you and ate somewhere else."><i></i><b>Lola</b><span>If she can’t find your hours, she goes elsewhere.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="I answer every message, dear. At my own pace."><i></i><b>Doña Tula</b><span>The best flowers around. Hardly anyone knows.</span></button></li>
+    </ul>
+    <p class="dicho" aria-live="polite"></p>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <h2>You talk directly to the person who makes it</h2>
+    <div><p class="entrada">I’m Andrés Ríos, a web developer studying Data Intelligence and Cybersecurity at Universidad Panamericana.</p>
+    <p>I study how to organize a business’s data and how to protect it. To practice, I built a lab where I attack a website of my own and then defend it.</p>
+    <p>I work with Angular, TypeScript, PHP, MySQL, MongoDB, C++ and Python. I code the videos too: each one is custom made, with your own colors and photos.</p>
+    <p>We’re just starting out, so you won’t find a wall of logos or made-up reviews here. What you see is what we can do.</p></div>
+  </section>
+
+  <section class="proyectos" id="proyectos">
+    <div class="cabeza"><h2>Things I’ve already built</h2>
+    <p class="entrada">University projects and programs of my own. I’m happy to show you any of them running.</p></div>
+    <div class="cuales" role="group" aria-label="Projects"><button type="button" aria-pressed="true">Soccer league</button><button type="button" aria-pressed="false">Car rental</button><button type="button" aria-pressed="false">Database</button><button type="button" aria-pressed="false">Battleship</button><button type="button" aria-pressed="false">File transfer</button></div>
+    <div class="fichas" data-forma="marco">
+      <article class="vidrio va"><img src="../medios/liga.jpg" width="900" height="480" alt="League standings with matches, goals and points" loading="lazy"><div><h3>Website and dashboard for a soccer league</h3><p>Teams, matches, results and standings that update themselves. Three of us built it at university, for a league that was our class’s client.</p><p class="con">Angular and PHP</p></div></article>
+      <article class="vidrio"><img src="../medios/panel.jpg" width="960" height="512" alt="Dashboard with cars, customers, bookings and revenue" loading="lazy"><div><h3>Car rental dashboard</h3><p>Fleet, customers and bookings on a single screen, connected to a server. A class exercise based on a tutorial, with sample data.</p><p class="con">Angular and TypeScript</p></div></article>
+      <article class="vidrio"><img src="../medios/base.webp" width="960" height="512" alt="Database diagram with products, sales, customers and suppliers" loading="lazy"><div><h3>Database for a store</h3><p>Products, sales, customers and suppliers in 7 tables, with 36 queries, 6 ready-made reports and 13 automatic rules. A university project, done in pairs.</p><p class="con">MySQL</p></div></article>
+      <article class="vidrio"><img src="../medios/naval.webp" width="960" height="512" alt="Console with both Battleship boards and the score" loading="lazy"><div><h3>Battleship against the computer</h3><p>The computer hunts your ships, moves its own, and you can save the game. If the saved file is damaged, it tells you what’s wrong. A university project.</p><p class="con">C++</p></div></article>
+      <article class="vidrio"><img src="../medios/pasar.webp" width="960" height="512" alt="File transfer window with an area to drop files" loading="lazy"><div><h3>File transfer</h3><p>A Windows program that sends files from one computer to another when you drop them on the window. I made it for myself, so I could stop sending them over WhatsApp.</p><p class="con">Python</p></div></article>
+    </div>
   </section>
 
   <section class="precios" id="precios">
     <div class="cabeza"><h2>Clear, upfront pricing</h2>
       <div class="moneda" role="group" aria-label="Currency"><button type="button" aria-pressed="true" data-moneda="mxn">Mexican pesos</button><button type="button" aria-pressed="false" data-moneda="usd">US dollars</button></div></div>
-    <ul class="tabla">
+    <ul class="tabla vidrio">
       <li><div><h3>15-second promo</h3><p>An offer, an event or a new product.</p></div><strong data-mxn="$900" data-usd="US$45">$900</strong><a class="boton claro chico" href="#contacto" data-elige="15-second promo">Order a promo</a></li>
       <li class="principal"><div><h3>30-second launch video</h3><p>To open a business, release an app or announce a presale. <b>The first three clients pay <span data-mxn="$1,200" data-usd="US$60">$1,200</span></b> in exchange for letting us show their video.</p></div><strong data-mxn="$1,900" data-usd="US$95">$1,900</strong><a class="boton chico" href="#contacto" data-elige="30-second launch video">Order a launch</a></li>
       <li><div><h3>Four promos a month</h3><p>For businesses with new offers every week.</p></div><strong data-mxn="$2,900" data-usd="US$145">$2,900</strong><a class="boton claro chico" href="#contacto" data-elige="Four promos a month">Order monthly plan</a></li>
@@ -117,13 +157,6 @@
     </ol>
   </section>
 
-  <section class="nosotros" id="nosotros">
-    <h2>You talk directly to the person who makes it</h2>
-    <div><p class="entrada">I’m Andrés Ríos, a web developer studying Data Intelligence and Cybersecurity at Universidad Panamericana.</p>
-    <p>Que Se Vea is Spanish for “let it be seen”. It started with a simple idea: a small business can look as good as the big ones. That’s why every video and every website is custom coded, with your own colors and photos.</p>
-    <p>We’re just starting out, so you won’t find a wall of logos or made-up reviews here. What you see is what we can do.</p></div>
-  </section>
-
   <section class="dudas">
     <h2>Common questions</h2>
     <div>
@@ -137,7 +170,7 @@
 
   <section class="contacto" id="contacto">
     <div class="cierre" data-forma="final"><h2>Get it seen.</h2></div>
-    <form id="forma" novalidate>
+    <form id="forma" class="vidrio" novalidate>
       <p class="entrada">Tell us what you want to announce and we’ll send you an idea, free of charge.</p>
       <label>Your name<input name="nombre" autocomplete="name" required></label>
       <label>Your business<input name="negocio" autocomplete="organization" required></label>
@@ -149,11 +182,13 @@
 </main>
 
 <footer>
-  <a class="logo" href="#inicio" aria-label="Back to top"><svg width="30" height="30" aria-hidden="true"><use href="#q"/></svg><span>que se vea</span></a>
+  <a class="logo" href="#inicio" aria-label="Back to top"><img src="../medios/marca.webp" width="36" height="36" alt=""><span>que se vea</span></a>
   <p id="redes"></p>
 </footer>
 
-<dialog id="cine" aria-label="Video with sound"><video src="../medios/demo.mp4" poster="../medios/demo.jpg" controls playsinline preload="none"></video><button type="button" class="cerrar" aria-label="Close the video"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<nav class="abajo vidrio" aria-label="Shortcuts"><a href="#videos">Videos</a><a href="#proyectos">Projects</a><a href="#precios">Pricing</a><button type="button" id="dudas">Questions</button></nav>
+
+<dialog id="cine" aria-label="Video with sound"><video controls playsinline preload="none"></video><button type="button" class="cerrar" aria-label="Close the video"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
 <script src="../app.js"></script>
 <script src="../asistente.js" defer></script>
 </body>

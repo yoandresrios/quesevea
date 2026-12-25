@@ -19,9 +19,9 @@ float h2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float gn(vec2 q){vec3 a=fract(vec3(q.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 float sd(vec2 q,vec2 b,float r){r=min(r,min(b.x,b.y));vec2 d=abs(q)-b+r;return min(max(d.x,d.y),0.)+length(max(d,0.))-r;}
-vec3 ramp(float v){vec3 c=mix(vec3(.80,.90,1.),vec3(.36,.55,1.),smoothstep(0.,.22,v));
-c=mix(c,vec3(.72,.33,.93),smoothstep(.20,.40,v));c=mix(c,vec3(1.,.18,.42),smoothstep(.36,.56,v));
-c=mix(c,vec3(1.,.42,.12),smoothstep(.56,.80,v));return mix(c,vec3(1.,.74,.26),smoothstep(.82,1.05,v));}
+vec3 ramp(float v){vec3 c=mix(vec3(.01,.09,.045),vec3(.02,.23,.10),smoothstep(0.,.22,v));
+c=mix(c,vec3(.12,.07,.04),smoothstep(.20,.38,v));c=mix(c,vec3(.55,.03,.08),smoothstep(.34,.56,v));
+c=mix(c,vec3(.89,.12,.17),smoothstep(.56,.80,v));return mix(c,vec3(1.,.44,.27),smoothstep(.84,1.08,v));}
 void main(){
 vec2 q=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)*K-vec2(X,Y),q0=q,b=vec2(W,H);
 float cx=q.x/Reed,id=floor(cx),f=fract(cx);
@@ -34,7 +34,7 @@ if(Hard<1.){wob=vec2(ns(n0*.0028+T*.35),ns(n0*.0028+9.-T*.3))-.5;float soft=clam
 if(soft<=0.&&Hard<=0.){gl_FragColor=vec4(0.);return;}
 v=soft*(.86+.5*(ns(n0*.0032+vec2(T*.4,-T*.25))-.35));aS=smoothstep(0.,.30,soft);}
 if(Hard>0.){vin=clamp(.62+.75*(ns(n0*.0036+vec2(T*.45,T*.2))-.5)+.25*sin(n0.x*.004+T)-.25*smoothstep(-90.,0.,dh),.12,1.02);
-vin=mix(.86,vin,smoothstep(16.,60.,min(W,H)));}
+vin=mix(.86,.40+.62*vin,smoothstep(16.,60.,min(W,H)));}
 v=min(mix(v,vin,Hard),Max);float a=mix(aS,1.,Hard*Hard*Hard)*mix(1.,aH,smoothstep(0.,.08,Hard));
 vec3 c=ramp(clamp(v,0.,1.05));c+=Ref*.05*(f-.5);
 // grano fino, pegado a la forma: no parpadea ni se arrastra al bajar
@@ -42,15 +42,14 @@ vec2 gp=floor(gl_FragCoord.xy)-O+4096.;float gr=(gn(gp)+gn(gp+511.)-1.)*Ref;c+=g
 
 /* cómo se pone la forma en cada parada: sx, sy = medio ancho y alto respecto al elemento */
 const FORMAS = {
-  nube:    { max: 1.05, sx: .78, sy: .40, r: 900, hard: 0, depth: 560, reed: 150, ref: 1 },
+  nube:    { max: 1.05, sx: 1.02, sy: .44, r: 900, hard: 0, depth: 560, reed: 150, ref: 1 },
   marco:   { max: 1.05, sx: .5, sy: .5, mas: 34, abajo: 0, r: 70, hard: 1, depth: 480, reed: 176, ref: 1 },
-  pildora: { max: 1.05, sx: .5, sy: .5, r: 900, hard: 1, depth: 480, reed: 130, ref: 1 },
-  // max: el color no pasa del rosa, para que el texto blanco siempre se lea
-  final:   { max: .57, sx: .56, sy: .27, r: 900, hard: 0, depth: 600, reed: 150, ref: 1 },
+  // max: el color no llega al naranja, para que el texto blanco siempre se lea
+  final:   { max: .78, sx: .56, sy: .27, r: 900, hard: 0, depth: 600, reed: 150, ref: 1 },
 };
 const inout = (x) => (x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2), corta = (x) => Math.min(1, Math.max(0, x));
 
-let ligero = false;            // equipo justo: sin grano en el papel y el interruptor cambia sin animación
+let ligero = false;            // equipo justo: sin grano en el papel y sin desenfoque en el vidrio
 const aligera = (si) => { ligero = si; raiz.classList.toggle("ligero", si); };
 (function color() {
   const lienzo = $("#color"), gl = lienzo.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
@@ -70,12 +69,12 @@ const aligera = (si) => { ligero = si; raiz.classList.toggle("ligero", si); };
 
   /* El lienzo vive dentro de la página, no fijo en la pantalla: al bajar lo mueve el navegador junto con el contenido,
      así que nunca va un cuadro atrasado. Sobra un poco arriba y abajo (SOBRA) para los bajones rápidos. */
-  const SOBRA = .15, dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const SOBRA = .22, dpr = Math.min(devicePixelRatio || 1, 1.5);
   // nitidez y cada cuántos ms se mueve el color en reposo; se baja de nivel solo si el equipo no alcanza
   const NIVELES = [[dpr, 32], [Math.min(dpr, 1), 32], [.66, 50], [.5, Infinity]];
   const info = gl.getExtension("WEBGL_debug_renderer_info"), tarjeta = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
   let nivel = /swiftshader|llvmpipe|software|basic render/i.test(tarjeta) ? 3 : 0; aligera(nivel > 1);
-  let paradas = [], borde = 20, radio = 7, escala = 1, k = 1, alto = 1, sobra = 0, ancho = 0, reloj = 5, yVisto = -1;
+  let paradas = [], borde = 20, radio = 7, escala = 1, k = 1, alto = 1, sobra = 0, ancho = 0, reloj = 5, yVisto = -1, cima = -1e9;
 
   const mide = () => {            // dónde está cada forma; barato, se puede llamar cuando sea
     ancho = lienzo.clientWidth; const H = lienzo.clientHeight; alto = H / (1 + 2 * SOBRA); sobra = alto * SOBRA; const chico = ancho < 900;
@@ -83,6 +82,7 @@ const aligera = (si) => { ligero = si; raiz.classList.toggle("ligero", si); };
     const b = $(".barra"); borde = chico ? 10 : Math.max(20, b.getBoundingClientRect().left + parseFloat(getComputedStyle(b).paddingLeft) * .45);
     paradas = $$("[data-forma]").map((e) => { const r = e.getBoundingClientRect(), f = FORMAS[e.dataset.forma], m = f.mas ? (chico ? 14 : f.mas) : 0;
       return { ...f, x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, w: r.width * f.sx + m, h: r.height * f.sy + m }; });
+    cima = -1e9;
     // rehacer el lienzo es caro: solo si de verdad cambió de tamaño
     const w = Math.round(ancho * escala), h = Math.round(H * escala);
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; gl.viewport(0, 0, w, h); }
@@ -102,8 +102,10 @@ const aligera = (si) => { ligero = si; raiz.classList.toggle("ligero", si); };
   };
   const pinta = () => {
     if (gl.isContextLost() || !paradas.length) return;
-    const y0 = scrollY, arriba = Math.round((y0 - sobra) * dpr) / dpr, g = estado(y0), s = (n, x) => gl.uniform1f(u[n], x);
-    g.y += y0 - arriba; lienzo.style.transform = `translate3d(0,${arriba}px,0)`; yVisto = y0;
+    const y0 = scrollY, g = estado(y0), s = (n, x) => gl.uniform1f(u[n], x);
+    // recolocar el lienzo obliga al navegador a rehacer cuentas: solo cuando ya se gastó la mitad de lo que sobra
+    if (Math.abs(y0 - sobra - cima) > sobra * .55) { cima = Math.round((y0 - sobra) * dpr) / dpr; lienzo.style.transform = `translate3d(0,${cima}px,0)`; }
+    g.y += y0 - cima; yVisto = y0;
     // solo se dibuja el rectángulo donde hay color
     const hu = (1 - g.hard) ** 2 * 375 + 4, [ex, ey] = g.hard >= .08 ? [hu, hu] : [g.depth * .42 + 75 + g.reed, g.depth * .42 + 195], W = lienzo.width, H = lienzo.height;
     const x1 = Math.max(0, Math.floor((g.x - g.w - ex / k) * escala)), x2 = Math.min(W, Math.ceil((g.x + g.w + ex / k) * escala)), y1 = Math.max(0, Math.floor((g.y - g.h - ey / k) * escala)), y2 = Math.min(H, Math.ceil((g.y + g.h + ey / k) * escala));
@@ -138,16 +140,46 @@ const aligera = (si) => { ligero = si; raiz.classList.toggle("ligero", si); };
   quieto.addEventListener("change", arranca); arranca();
 })();
 
-/* ---------- videos: solo corren cuando se ven ---------- */
-const demo = $("#demo"), cine = $("#cine"), vCine = $("video", cine);
-new IntersectionObserver(([e]) => { e.isIntersecting && !quieto.matches && !cine.open ? demo.play().catch(() => {}) : demo.pause(); }, { threshold: .25 }).observe(demo);
-$$("[data-ver]").forEach((b) => b.addEventListener("click", () => { demo.pause(); cine.showModal(); vCine.currentTime = 0; vCine.play().catch(() => {}); }));
+/* ---------- el teléfono: cada pregunta cambia el video; solo corre el que se ve ---------- */
+const casa = $(".telefono"), demos = $$("video", casa), dudas = $$(".preguntas button"), cine = $("#cine"), vCine = $("video", cine); let cual = 0, enCasa = false;
+const anda = (v) => { if (enCasa && !quieto.matches && !cine.open) v.play().catch(() => {}); };
+const contesta = (i) => {
+  cual = i; const v = demos[i]; dudas.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  const listo = () => { if (v !== demos[cual]) return; demos.forEach((o) => { o.classList.toggle("va", o === v); if (o !== v) o.pause(); }); if (v.currentTime) v.currentTime = 0; anda(v); };
+  if (v.readyState > 1) return listo();
+  v.addEventListener("loadeddata", listo, { once: true }); v.preload = "auto"; if (v.networkState === 0 || v.networkState === 3) v.load();
+};
+dudas.forEach((b, i) => b.addEventListener("click", () => contesta(i)));
+new IntersectionObserver(([e]) => { enCasa = e.isIntersecting; enCasa ? anda(demos[cual]) : demos[cual].pause(); }, { threshold: .25 }).observe(casa);
+$("[data-ver]").addEventListener("click", () => { const v = demos[cual]; v.pause(); vCine.poster = v.poster; vCine.src = v.dataset.largo; cine.showModal(); vCine.play().catch(() => {}); });
 const cierra = () => cine.close();
 $(".cerrar").addEventListener("click", cierra); cine.addEventListener("click", (e) => e.target === cine && cierra());
-cine.addEventListener("close", () => { vCine.pause(); if (!quieto.matches) demo.play().catch(() => {}); });
+cine.addEventListener("close", () => { vCine.pause(); anda(demos[cual]); });
+
+/* ---------- el gato mira a donde vas y parpadea; la hoja trae 5x3 miradas y un parpadeo ---------- */
+(() => {
+  const gato = $(".asoma"), ojos = $("i", gato); let mira = "50% 33.333%", cierto = false, pide = 0, x = 0, y = 0;
+  const pon = (p) => { if (ojos.dataset.p !== p) { ojos.dataset.p = p; ojos.style.backgroundPosition = p; } };
+  const paso = (v, a, b) => (v < -b ? 0 : v < -a ? 1 : v <= a ? 2 : v <= b ? 3 : 4);
+  const sigue = () => {
+    pide = 0; const r = gato.getBoundingClientRect(), dx = (x - r.left - r.width * .48) / innerWidth, dy = (y - r.top - r.height * .5) / innerHeight;
+    mira = `${paso(dx, .05, .22) * 25}% ${(dy < -.12 ? 0 : dy < .16 ? 1 : 2) * 33.3333}%`; pon(mira);
+  };
+  const oye = (e) => { x = e.clientX; y = e.clientY; if (cierto && !pide) pide = requestAnimationFrame(sigue); };
+  addEventListener("pointermove", oye, { passive: true }); addEventListener("pointerdown", oye, { passive: true });
+  const parpadea = () => { if (cierto && !quieto.matches && !document.hidden) { pon("0% 100%"); setTimeout(() => pon(mira), 130); } setTimeout(parpadea, 2600 + Math.random() * 3400); };
+  setTimeout(parpadea, 2200); new IntersectionObserver(([e]) => (cierto = e.isIntersecting)).observe(gato);
+})();
+
+/* ---------- comparar el boceto con el final ---------- */
+(() => {
+  const c = $(".compara"), r = $("input", c), arriba = $(".encima", c), raya = $(".raya", c);
+  const pon = () => { arriba.style.clipPath = `inset(0 ${100 - r.value}% 0 0)`; raya.style.transform = `translateX(${r.value - 50}%)`; };
+  r.addEventListener("input", pon); pon();   // al volver atrás el navegador recuerda dónde se quedó
+})();
 
 /* ---------- tipos de video: los cuatro se bajan antes de llegar, para que cambien al instante ---------- */
-const tabs = $$("[role=tab]"), caja = $("#pieza"), piezas = $$("video", caja); let act = 0, tocado = false, visto = false, vueltas = 0;
+const tabs = $$("#videos [role=tab]"), caja = $("#pieza"), piezas = $$("video", caja); let act = 0, tocado = false, visto = false, vueltas = 0;
 const corre = (v) => { if (quieto.matches) { if (v.duration) v.currentTime = Math.max(0, v.duration - .1); } else if (visto) v.play().catch(() => {}); };
 const ensena = (v) => { piezas.forEach((o) => { o.classList.toggle("va", o === v); if (o !== v) o.pause(); }); corre(v); };
 const muestra = (i, foco) => {
@@ -171,32 +203,27 @@ const calma = window.requestIdleCallback ? (haz) => requestIdleCallback(haz, { t
 const baja = (i) => { const v = piezas[i]; if (!v) return; const sigue = () => calma(() => baja(i + 1)); if (v.readyState > 1) return sigue(); v.addEventListener("loadeddata", sigue, { once: true }); v.preload = "auto"; };
 cerca(caja, () => calma(() => baja(0)));
 
-/* ---------- proyectos ---------- */
-const imgs = $$(".pantallas img"), pies = [$("#pie").textContent, di("Sitio y tabla de posiciones de una liga de fútbol.", "Website and standings for a soccer league.")]; let cual = 0;
-cerca($(".pantallas"), () => imgs.forEach((m) => calma(() => { m.loading = "eager"; m.decode().catch(() => {}); })));
-$("#otra").addEventListener("click", () => { cual = 1 - cual; imgs.forEach((m, i) => { m.classList.toggle("va", i === cual); m.setAttribute("aria-hidden", i !== cual); }); $("#pie").textContent = pies[cual]; });
+/* ---------- la tienda abre y cierra ---------- */
+const llave = $("#interruptor"), escena = $(".escena"), turno = $("#turno"), abre = (si) => { turno.classList.toggle("es-abierta", si); llave.setAttribute("aria-checked", si); const [a, b] = $$("img", escena); a.setAttribute("aria-hidden", si); b.setAttribute("aria-hidden", !si); };
+llave.addEventListener("click", () => abre(!turno.classList.contains("es-abierta")));
+cerca(escena, () => $$("img", escena).forEach((m) => calma(() => { m.loading = "eager"; m.decode().catch(() => {}); })));
 
-/* ---------- de día y de noche ---------- */
-const llave = $("#interruptor");
-const noche = (si) => { raiz.toggleAttribute("data-noche", si); llave.setAttribute("aria-checked", si); $("meta[name=theme-color]").content = si ? "#07070B" : "#FDFDFE"; guarda.pon("noche", si ? 1 : 0); };
-if (raiz.hasAttribute("data-noche")) noche(true);
-// mientras la luz cambia, el navegador no entrega los clics a los botones: se corta el efecto y se cumple el clic
-let viaje = null;
-raiz.addEventListener("click", (e) => { if (!viaje || e.target !== raiz) return; const v = viaje; v.skipTransition(); v.finished.then(() => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest("a,button,summary,input,select,textarea"); b?.focus({ preventScroll: true }); b?.click(); }); });
-llave.addEventListener("click", () => {
-  const si = !raiz.hasAttribute("data-noche");
-  if (!document.startViewTransition || quieto.matches || ligero) return noche(si);
-  const r = llave.getBoundingClientRect(), x = r.left + r.width * (si ? .74 : .26), y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const v = viaje = document.startViewTransition(() => noche(si)); v.finished.finally(() => { if (viaje === v) viaje = null; });
-  v.ready.then(() => raiz.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 480, easing: "cubic-bezier(.77,0,.175,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
-});
+/* ---------- los del barrio ---------- */
+const gente = $$(".elenco button"), dicho = $(".dicho");
+const habla = (b) => { gente.forEach((o) => o.setAttribute("aria-pressed", o === b)); dicho.textContent = di("«", "“") + b.dataset.texto + di("»", "”"); };
+gente.forEach((b) => b.addEventListener("click", () => habla(b))); habla(gente[0]);
+
+/* ---------- proyectos ---------- */
+const fichas = $$(".fichas article"), nombres = $$(".cuales button");
+cerca($(".fichas"), () => $$(".fichas img").forEach((m) => calma(() => { m.loading = "eager"; m.decode().catch(() => {}); })));
+nombres.forEach((b, i) => b.addEventListener("click", () => { nombres.forEach((o, j) => o.setAttribute("aria-pressed", j === i)); fichas.forEach((f, j) => f.classList.toggle("va", j === i)); }));
 
 /* ---------- moneda: en Nicaragua se abre en dólares ---------- */
 const moneda = (m) => { $$("[data-mxn]").forEach((e) => (e.textContent = e.dataset[m])); $$("[data-moneda]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.moneda === m)); };
 $$("[data-moneda]").forEach((b) => b.addEventListener("click", () => moneda(b.dataset.moneda)));
 const zona = Intl.DateTimeFormat().resolvedOptions().timeZone; moneda(EN || /Managua/.test(zona) ? "usd" : "mxn");
 
-/* ---------- cambiar de idioma sin perder el lugar ni la noche ---------- */
+/* ---------- cambiar de idioma sin perder el lugar ---------- */
 const partes = () => $$("main>section");
 $(".idioma").addEventListener("click", () => { const i = partes().findLastIndex?.((s) => s.getBoundingClientRect().top <= 120) ?? -1; if (i >= 0) { const r = partes()[i].getBoundingClientRect(); guarda.pon("lugar", `${i} ${(120 - r.top) / r.height}`); } });
 const lugar = guarda.lee("lugar");

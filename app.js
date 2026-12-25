@@ -7,7 +7,7 @@ const EN = raiz.lang === "en", di = (es, en) => (EN ? en : es);      // en/index
 const guarda = { lee: (k) => { try { return sessionStorage[k]; } catch { } }, pon: (k, v) => { try { sessionStorage[k] = v; } catch { } }, quita: (k) => { try { delete sessionStorage[k]; } catch { } } };
 
 /* de dónde llegó: los enlaces de cada red llevan ?de=ig, ?de=yt…  y se dice en el mensaje, para saber qué red trae clientes */
-const REDES = { ig: "Instagram", yt: "YouTube", fb: "Facebook", tt: "TikTok", li: "LinkedIn", g: "Google", tarjeta: di("su tarjeta", "your card") }, deRed = new URLSearchParams(location.search).get("de"); if (Object.hasOwn(REDES, deRed ?? "")) guarda.pon("de", deRed);
+const REDES = { ig: "Instagram", yt: "YouTube", fb: "Facebook", tt: "TikTok", li: "LinkedIn", ch: "CiberHub", g: "Google", tarjeta: di("su tarjeta", "your card") }, deRed = new URLSearchParams(location.search).get("de"); if (Object.hasOwn(REDES, deRed ?? "")) guarda.pon("de", deRed);
 const desde = () => { const r = REDES[guarda.lee("de")]; return r ? `\n\n${di("Los encontré en", "I found you on")} ${r}.` : ""; };
 
 /* ---------- el color: una sola forma que se transforma al bajar ---------- */
@@ -153,7 +153,7 @@ dudas.forEach((b, i) => b.addEventListener("click", () => contesta(i)));
 new IntersectionObserver(([e]) => { enCasa = e.isIntersecting; enCasa ? anda(demos[cual]) : demos[cual].pause(); }, { threshold: .25 }).observe(casa);
 $("[data-ver]").addEventListener("click", () => { const v = demos[cual]; v.pause(); vCine.poster = v.poster; vCine.src = v.dataset.largo; cine.showModal(); vCine.play().catch(() => {}); });
 const cierra = () => cine.close();
-$(".cerrar").addEventListener("click", cierra); cine.addEventListener("click", (e) => e.target === cine && cierra());
+$(".cerrar", cine).addEventListener("click", cierra); cine.addEventListener("click", (e) => e.target === cine && cierra());
 cine.addEventListener("close", () => { vCine.pause(); anda(demos[cual]); });
 
 /* ---------- el gato mira a donde vas y parpadea; la hoja trae 5x3 miradas y un parpadeo ---------- */
@@ -186,9 +186,9 @@ const muestra = (i, foco) => {
   act = (i + tabs.length) % tabs.length; const t = tabs[act], v = piezas[act];
   tabs.forEach((o, j) => { o.setAttribute("aria-selected", j === act); o.tabIndex = j === act ? 0 : -1; });
   if (foco) t.focus(); caja.setAttribute("aria-labelledby", t.id); $("#detalle").textContent = t.dataset.texto;
-  if (v.currentTime) v.currentTime = 0;
-  if (v.readyState > 1) return ensena(v);
-  v.preload = "auto"; v.addEventListener("loadeddata", () => v === piezas[act] && ensena(v), { once: true });
+  const lista = v.readyState > 1; if (v.currentTime) v.currentTime = 0;   // se mira antes: al regresar al inicio el navegador la da por no lista un instante
+  if (lista) return ensena(v);
+  v.preload = "auto"; v.addEventListener("canplay", () => v === piezas[act] && ensena(v), { once: true });
 };
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => { tocado = true; muestra(i); });
@@ -217,6 +217,17 @@ gente.forEach((b) => b.addEventListener("click", () => habla(b))); habla(gente[0
 const fichas = $$(".fichas article"), nombres = $$(".cuales button");
 cerca($(".fichas"), () => $$(".fichas img").forEach((m) => calma(() => { m.loading = "eager"; m.decode().catch(() => {}); })));
 nombres.forEach((b, i) => b.addEventListener("click", () => { nombres.forEach((o, j) => o.setAttribute("aria-pressed", j === i)); fichas.forEach((f, j) => f.classList.toggle("va", j === i)); }));
+
+/* ---------- CiberHub: el reproductor de YouTube se carga solo al tocar un video, para no pesar antes ---------- */
+const corto = $("#corto"), marco = document.createElement("iframe");
+marco.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; marco.referrerPolicy = "strict-origin-when-cross-origin";
+$$(".canal li a").forEach((a) => a.addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;      // quien quiere otra pestaña, la abre
+  e.preventDefault(); marco.title = $("b", a).textContent;
+  marco.src = `https://www.youtube-nocookie.com/embed/${a.href.split("/").pop()}?autoplay=1&playsinline=1&rel=0`; corto.prepend(marco); corto.showModal();
+}));
+$(".cerrar", corto).addEventListener("click", () => corto.close()); corto.addEventListener("click", (e) => e.target === corto && corto.close());
+corto.addEventListener("close", () => corto.replaceChildren($(".cerrar", corto)));   // quita el reproductor: se calla al cerrar
 
 /* ---------- moneda: en Nicaragua se abre en dólares ---------- */
 const moneda = (m) => { $$("[data-mxn]").forEach((e) => (e.textContent = e.dataset[m])); $$("[data-moneda]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.moneda === m)); };

@@ -1,5 +1,5 @@
 /* Lo único que hay que tocar cuando cambien los datos. Lo que esté vacío no se enseña. */
-const CONTACTO = { correo: "andressebas006@gmail.com", whatsapp: "525515043526", telefono: "+52 55 1504 3526", instagram: "https://www.instagram.com/queseveaestudio/", facebook: "https://www.facebook.com/profile.php?id=61597845278051", tiktok: "https://www.tiktok.com/@quesevea7", youtube: "https://www.youtube.com/@queseveaestudio" };
+const CONTACTO = { correo: "andressebas006@gmail.com", whatsapp: "525515043526", telefono: "+52 55 1504 3526", instagram: "", facebook: "https://www.facebook.com/profile.php?id=61597845278051", tiktok: "https://www.tiktok.com/@quesevea7", youtube: "https://www.youtube.com/@queseveaestudio" };
 
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = matchMedia("(prefers-reduced-motion: reduce)");

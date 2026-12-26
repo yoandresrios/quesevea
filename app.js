@@ -156,26 +156,36 @@ const cierra = () => cine.close();
 $(".cerrar", cine).addEventListener("click", cierra); cine.addEventListener("click", (e) => e.target === cine && cierra());
 cine.addEventListener("close", () => { vCine.pause(); anda(demos[cual]); });
 
-/* ---------- el gato mira a donde vas y parpadea; la hoja trae 5x3 miradas y un parpadeo ---------- */
+/* ---------- el stickman mira a donde vas y parpadea; la hoja trae 5x3 miradas y un parpadeo ---------- */
 (() => {
-  const gato = $(".asoma"), ojos = $("i", gato); let mira = "50% 33.333%", cierto = false, pide = 0, x = 0, y = 0;
+  const asoma = $(".asoma"), ojos = $("i", asoma); let mira = "50% 33.333%", cierto = false, pide = 0, x = 0, y = 0;
   const pon = (p) => { if (ojos.dataset.p !== p) { ojos.dataset.p = p; ojos.style.backgroundPosition = p; } };
   const paso = (v, a, b) => (v < -b ? 0 : v < -a ? 1 : v <= a ? 2 : v <= b ? 3 : 4);
   const sigue = () => {
-    pide = 0; const r = gato.getBoundingClientRect(), dx = (x - r.left - r.width * .48) / innerWidth, dy = (y - r.top - r.height * .5) / innerHeight;
+    pide = 0; const r = asoma.getBoundingClientRect(), dx = (x - r.left - r.width * .48) / innerWidth, dy = (y - r.top - r.height * .5) / innerHeight;
     mira = `${paso(dx, .05, .22) * 25}% ${(dy < -.12 ? 0 : dy < .16 ? 1 : 2) * 33.3333}%`; pon(mira);
   };
   const oye = (e) => { x = e.clientX; y = e.clientY; if (cierto && !pide) pide = requestAnimationFrame(sigue); };
   addEventListener("pointermove", oye, { passive: true }); addEventListener("pointerdown", oye, { passive: true });
   const parpadea = () => { if (cierto && !quieto.matches && !document.hidden) { pon("0% 100%"); setTimeout(() => pon(mira), 130); } setTimeout(parpadea, 2600 + Math.random() * 3400); };
-  setTimeout(parpadea, 2200); new IntersectionObserver(([e]) => (cierto = e.isIntersecting)).observe(gato);
+  setTimeout(parpadea, 2200); new IntersectionObserver(([e]) => (cierto = e.isIntersecting)).observe(asoma);
 })();
 
-/* ---------- comparar el boceto con el final ---------- */
+/* ---------- las capas del video: a la izquierda huesos, en la franja volumen, a la derecha el final ---------- */
 (() => {
-  const c = $(".compara"), r = $("input", c), arriba = $(".encima", c), raya = $(".raya", c);
-  const pon = () => { arriba.style.clipPath = `inset(0 ${100 - r.value}% 0 0)`; raya.style.transform = `translateX(${r.value - 50}%)`; };
+  const c = $(".compara"), r = $("input", c), huesos = $(".huesos", c), volumen = $(".volumen", c), raya = $(".raya", c), F = 15;   // media franja, en % del ancho
+  const pon = () => { const v = +r.value, x = -F + (100 + 2 * F) * v / 100; huesos.style.clipPath = `inset(0 ${Math.min(100, 100 - x + F)}% 0 0)`; volumen.style.clipPath = `inset(0 ${Math.max(0, 100 - x - F)}% 0 0)`; raya.style.transform = `translateX(${v - 50}%)`; };
   r.addEventListener("input", pon); pon();   // al volver atrás el navegador recuerda dónde se quedó
+})();
+
+/* ---------- el stickman que se mueve: su programa se baja al acercarse ---------- */
+(() => {
+  const mesa = $(".mesa"), hace = $$("[data-haz]", mesa), viste = $$("[data-viste]", mesa), ver = $("[data-huesos]", mesa); let cola = [], T = null;
+  const pide = (f) => (T ? f(T) : cola.push(f));
+  hace.forEach((b) => b.addEventListener("click", () => pide((t) => t.haz(b.dataset.haz))));
+  viste.forEach((b) => b.addEventListener("click", () => { viste.forEach((o) => o.setAttribute("aria-pressed", o === b)); pide((t) => t.viste(b.dataset.viste)); }));
+  ver.addEventListener("click", () => { const v = ver.getAttribute("aria-pressed") !== "true"; ver.setAttribute("aria-pressed", v); mesa.classList.toggle("abierto", v); pide((t) => t.huesos(v)); });
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const s = document.createElement("script"); s.src = (EN ? "../" : "") + "titere.js"; s.onload = () => { T = window.titere($("canvas", mesa)); cola.forEach((f) => f(T)); cola = []; }; document.head.append(s); }, { rootMargin: "700px 0px" }).observe(mesa);
 })();
 
 /* ---------- tipos de video: los cuatro se bajan antes de llegar, para que cambien al instante ---------- */
@@ -208,7 +218,7 @@ const llave = $("#interruptor"), escena = $(".escena"), turno = $("#turno"), abr
 llave.addEventListener("click", () => abre(!turno.classList.contains("es-abierta")));
 cerca(escena, () => $$("img", escena).forEach((m) => calma(() => { m.loading = "eager"; m.decode().catch(() => {}); })));
 
-/* ---------- los del barrio ---------- */
+/* ---------- el elenco ---------- */
 const gente = $$(".elenco button"), dicho = $(".dicho");
 const habla = (b) => { gente.forEach((o) => o.setAttribute("aria-pressed", o === b)); dicho.textContent = di("«", "“") + b.dataset.texto + di("»", "”"); };
 gente.forEach((b) => b.addEventListener("click", () => habla(b))); habla(gente[0]);

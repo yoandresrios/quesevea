@@ -25,7 +25,7 @@
 
 <header class="barra vidrio">
   <a class="logo" href="#inicio" aria-label="Que Se Vea, inicio"><img src="medios/marca.webp" width="42" height="42" alt=""><span>que se vea</span></a>
-  <nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#paginas">Páginas web</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#aprende">Aprende</a><a href="#videos">Videos</a><a href="#paginas">Páginas web</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a></nav>
   <a class="idioma" href="en/" hreflang="en" lang="en"><span>English</span><span>EN</span></a>
   <a class="boton chico" href="#contacto">Cuéntanos<span>&nbsp;tu idea</span></a>
 </header>
@@ -36,16 +36,17 @@
       <h1>Tu negocio.<br>Que se vea.</h1>
       <p class="entrada">Hacemos videos de lanzamiento y páginas web para negocios de todo el mundo. Tú mandas tu logo y tus fotos; nosotros hacemos el resto.</p>
       <div class="acciones"><a class="boton" href="#contacto">Cuéntanos tu idea</a><a class="boton claro" href="#precios">Ver precios</a></div>
+      <p class="atajo"><a href="#aprende">Aprende a hacer videos así</a></p>
     </div>
     <div class="preguntas" role="group" aria-label="Preguntas que contestamos en video">
-      <button type="button" class="vidrio" aria-pressed="true">¿Por qué mi negocio parece cerrado?</button>
+      <button type="button" class="vidrio" aria-pressed="true">¿Cómo cuentan una historia?</button>
       <button type="button" class="vidrio" aria-pressed="false">¿Cómo se arma una página?</button>
       <button type="button" class="vidrio" aria-pressed="false">¿Qué saben hacer?</button>
       <button type="button" class="vidrio" aria-pressed="false">¿Cómo es un lanzamiento?</button>
     </div>
     <div class="muestra" data-forma="nube">
       <div class="telefono vidrio">
-        <video class="va" src="medios/gato-corto.mp4" data-largo="medios/gato.mp4" poster="medios/gato.jpg" width="432" height="768" muted loop playsinline preload="metadata" aria-label="Un gato explica por qué un negocio puede parecer cerrado en internet"></video>
+        <video class="va" src="medios/avion-corto.mp4" data-largo="medios/avion.mp4" poster="medios/avion.jpg" width="432" height="768" muted loop playsinline preload="metadata" aria-label="El preso que armó un avión en el ático de su prisión"></video>
         <video src="medios/pieza-corto.mp4" data-largo="medios/pieza.mp4" poster="medios/pieza.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Una página web se arma pieza por pieza"></video>
         <video src="medios/presenta-corto.mp4" data-largo="medios/presenta.mp4" poster="medios/presenta.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Nuestra presentación"></video>
         <video src="medios/demo-corto.mp4" data-largo="medios/demo.mp4" poster="medios/demo.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Video de lanzamiento de ejemplo"></video>
@@ -55,10 +56,27 @@
     </div>
   </section>
 
-  <section class="boceto" id="boceto">
-    <div><h2>Así empieza. Así queda.</h2>
-    <p class="entrada">Primero ves un boceto y nos dices qué cambiar. El color, la luz y el movimiento vienen después. Arrastra para comparar.</p></div>
-    <div class="compara vidrio"><img src="medios/final.webp" width="1280" height="800" alt="La tienda terminada, con color y luz" loading="lazy"><img class="encima" src="medios/gris.webp" width="1280" height="800" alt="Boceto en gris de la misma tienda" loading="lazy"><i class="raya" aria-hidden="true"></i><input type="range" min="0" max="100" value="42" step="1" aria-label="Comparar el boceto con el resultado"><span class="vidrio" aria-hidden="true">Boceto</span><span class="vidrio" aria-hidden="true">Final</span></div>
+  <section class="aprende" id="aprende">
+    <div class="cabeza"><h2>Aprende a hacer videos así</h2>
+    <p class="entrada">Este es el ático donde Bill armó su avión. Primero son huesos y alambres, luego volumen, y al final ropa, material y luz. Arrastra para recorrerlo.</p></div>
+    <div class="compara vidrio"><img src="medios/capa-final.webp" width="1600" height="900" alt="El cuadro terminado, con ropa, materiales y luz" loading="lazy"><img class="volumen" src="medios/capa-volumen.webp" width="1600" height="900" alt="El mismo cuadro en volumen gris" loading="lazy"><img class="huesos" src="medios/capa-huesos.webp" width="1600" height="900" alt="El mismo cuadro en esqueletos y alambre verde" loading="lazy"><i class="raya" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" step="1" aria-label="Recorrer las capas del video"><span class="vidrio" aria-hidden="true">Huesos</span><span class="vidrio" aria-hidden="true">Final</span></div>
+    <div class="taller">
+      <div class="mesa">
+        <canvas width="760" height="960" role="img" aria-label="Stickman que se mueve con los botones"></canvas>
+        <div class="mandos">
+          <div role="group" aria-label="Qué hace"><button type="button" data-haz="saluda">Saluda</button><button type="button" data-haz="corre">Corre</button><button type="button" data-haz="salta">Salta</button><button type="button" data-haz="asusta">Se asusta</button><button type="button" data-haz="duerme">Siesta</button></div>
+          <div role="group" aria-label="Qué ropa trae"><button type="button" data-viste="vito" aria-pressed="true">Andrés</button><button type="button" data-viste="bill" aria-pressed="false">Bill</button><button type="button" data-viste="guardia" aria-pressed="false">El sheriff</button><button type="button" data-viste="muneco" aria-pressed="false">El muñeco</button><button type="button" class="ver" data-huesos aria-pressed="false">Ver los huesos</button></div>
+        </div>
+      </div>
+      <ol>
+        <li><h3>Encuentra una historia real</h3><p>Busca algo raro que puedas comprobar. Lo del avión está contado en <a href="https://en.wikipedia.org/wiki/Colditz_Cock" target="_blank" rel="noopener">Wikipedia</a>.</p></li>
+        <li><h3>Empieza por lo más raro</h3><p>Una frase por cada cosa que pasa, y que se vea mientras la dices. Nuestro guion tiene 246 palabras y dura 74 segundos.</p></li>
+        <li><h3>Graba la voz antes de animar</h3><p>Todo el movimiento se acomoda a ella. Usa la tuya o una de <a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener">Google AI Studio</a>, sin pagar.</p></li>
+        <li><h3>Haz un esqueleto y vístelo</h3><p>Con un solo cuerpo y ropa aparte sale todo un elenco. Nosotros partimos de <a href="https://opengameart.org/content/animated-stick-figure-character-2d-free-cc0" target="_blank" rel="noopener">este stickman libre</a>.</p></li>
+        <li><h3>Arma el lugar</h3><p><a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a> es gratis y se usa con clics; nosotros lo programamos con <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>. La madera, la tierra y los árboles salen de <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a>.</p></li>
+        <li><h3>Deja el sonido para el final</h3><p>Pasos, golpes y música en el cuadro exacto. Bájalos cuando alguien habla.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="videos" id="videos">
@@ -96,20 +114,20 @@
   <section class="turno" id="turno">
     <h2><span class="antes">Tu local cierra.</span><span class="luego">Tu página no.</span></h2>
     <div class="escena" data-forma="marco">
-      <img src="medios/cerrado.webp" width="1280" height="800" alt="Una tienda de barrio cerrada, de noche" loading="lazy"><img class="abierta" src="medios/abierto.webp" width="1280" height="800" alt="La misma tienda abierta y encendida, con un gato en la puerta" loading="lazy" aria-hidden="true">
+      <img src="medios/cerrado.webp" width="1280" height="800" alt="Una tienda de barrio cerrada, de noche" loading="lazy"><img class="abierta" src="medios/abierto.webp" width="1280" height="800" alt="La misma tienda abierta y encendida, con Andrés en la puerta" loading="lazy" aria-hidden="true">
       <button class="interruptor vidrio" id="interruptor" type="button" role="switch" aria-checked="false"><span class="pista"><span class="perilla"></span></span><span class="cierra">Cerrado</span><span class="abre-ya">Abierto</span></button>
     </div>
     <p class="entrada centro">Quien te busca a las once de la noche también quiere ver tus fotos, tus precios y tu horario.</p>
   </section>
 
   <section class="elenco" id="elenco">
-    <div class="cabeza"><h2>Los del barrio</h2>
-    <p class="entrada">Salen en nuestros videos y les pasa lo mismo que a tus clientes. Toca a cualquiera.</p></div>
+    <div class="cabeza"><h2>Los del avión</h2>
+    <p class="entrada">Bill y su avión existieron de verdad: castillo de Colditz, 1944. Andrés nada más lo cuenta. Toca a cualquiera.</p></div>
     <ul>
-      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="Tú pon el negocio. Del resto me encargo yo."><i></i><b>Vito</b><span>Hace los videos. Y lo presume.</span></button></li>
-      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="¿Página web? ¿Para qué, si tengo letrero dorado?"><i></i><b>Don Pico</b><span>El local más caro de la calle. En internet, nada.</span></button></li>
-      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="Te busqué, no te encontré y ya comí en otro lado."><i></i><b>Lola</b><span>Si no encuentra tu horario, se va con otro.</span></button></li>
-      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="Yo contesto todos los mensajes, mijito. A mi ritmo."><i></i><b>Doña Tula</b><span>Las mejores flores del barrio. Casi nadie lo sabe.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="Tú pon la historia. Del resto me encargo yo."><i></i><b>Andrés</b><span>Hace los videos. Y lo presume.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="¿La tina? Es el motor."><i></i><b>Bill</b><span>Armó un avión con su cama y las tablas del piso.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="Revisé todo. Menos el ático."><i></i><b>El sheriff</b><span>Buscaba túneles. Siempre abajo.</span></button></li>
+      <li><button type="button" class="vidrio" aria-pressed="false" data-texto="El vuelo, bien. El aterrizaje…"><i></i><b>El muñeco</b><span>Voló la copia en 2012. Perdió la cabeza.</span></button></li>
     </ul>
     <p class="dicho" aria-live="polite"></p>
   </section>
@@ -199,7 +217,7 @@
   <p id="redes"></p>
 </footer>
 
-<nav class="abajo vidrio" aria-label="Accesos"><a href="#videos">Videos</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a><button type="button" id="dudas">Dudas</button></nav>
+<nav class="abajo vidrio" aria-label="Accesos"><a href="#aprende">Aprende</a><a href="#proyectos">Proyectos</a><a href="#precios">Precios</a><button type="button" id="dudas">Dudas</button></nav>
 
 <dialog id="corto" aria-label="Video de CiberHub"><button type="button" class="cerrar" aria-label="Cerrar el video"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
 <dialog id="cine" aria-label="Video con sonido"><video controls playsinline preload="none"></video><button type="button" class="cerrar" aria-label="Cerrar el video"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
